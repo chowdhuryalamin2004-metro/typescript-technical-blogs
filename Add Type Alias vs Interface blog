@@ -1,0 +1,60 @@
+# Union and Intersection Types in TypeScript
+
+## Introduction
+
+While learning TypeScript, I found two useful concepts called Union and Intersection types. They help us work with different types of data. Both are easy to understand once we know how the `|` and `&` operators work.
+
+## Detailed Explanation with Code Examples
+
+A Union type uses the `|` operator. It means a value can be one of the given types.
+
+For example:
+
+```ts
+type ID = string | number;
+
+let userId: ID = 101;
+userId = "USER101";
+```
+
+Here, `userId` can be either a string or a number.
+
+On the other hand, an Intersection type uses the `&` operator. It combines two or more types into one type.
+
+```ts
+type Person = {
+    name: string;
+};
+
+type Student = {
+    studentId: number;
+};
+
+type UniversityStudent = Person & Student;
+```
+
+Now, a UniversityStudent must have both `name` and `studentId`.
+
+We can also use Union and Intersection together.
+
+```ts
+type Admin = {
+    role: "admin";
+    permissions: string[];
+};
+
+type Editor = {
+    role: "editor";
+    canEdit: boolean;
+};
+
+type User = (Admin | Editor) & {
+    id: number;
+};
+```
+
+In this example, a User can be an Admin or an Editor. However, both types must have an ID.
+
+## Conclusion
+
+Union and Intersection types are very useful in TypeScript. Union gives us different choices, while Intersection combines multiple types. They help us write flexible and organized code.
